@@ -1,0 +1,33 @@
+[project]
+name = "pdf-service"
+version = "0.1.0"
+description = "Private, bounded PDF extraction for Baselar study documents"
+readme = "README.md"
+requires-python = ">=3.12, <3.14"
+dependencies = [
+    "google-auth[requests]>=2.63.1",
+    "httpx>=0.29.0",
+    "psycopg[binary]>=3.3.9",
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.16.3",
+    "pymupdf==2.2.0",
+]
+
+[project.scripts]
+pdf-worker = "pdf_service:main"
+
+[build-system]
+requires = ["uv_build>=0.10.9,<0.11.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pyright]
+include = ["src/pdf_service"]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"

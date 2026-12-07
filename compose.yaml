@@ -1,0 +1,58 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_PASSWORD: baselar-bootstrap
+    volumes: [db:/var/lib/postgresql/data]
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    image: baselar-local-app
+    build: .
+    command: ["node", "db/migrate.mjs"]
+    environment:
+      DATABASE_URL: postgres://postgres:baselar-bootstrap@db/postgres
+    networks: [private]
+    depends_on:
+      db:
+        condition: service_healthy
+  pdf:
+    build: ./pdf_service
+    mem_limit: 1g
+    cpus: 2
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  app:
+    image: baselar-local-app
+    pull_policy: never
+    user: "${BASELAR_UID:-1000}:${BASELAR_GID:-1000}"
+    ports: ["127.0.0.1:3000:3000"]
+    volumes: [./.local:/run/baselar:ro]
+    environment:
+      DATABASE_URL: postgres://baselar:baselar-runtime@db/postgres
+      PDF_URL: http://pdf:8000
+    networks: [private, outbound]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      pdf:
+        condition: service_healthy
+networks:
+  private:
+    internal: true
+  outbound:
+volumes:
+  db:

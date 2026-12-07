@@ -1,0 +1,34 @@
+# Nuxt dev/build outputs
+.output
+.data
+.data/local-https/
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Python service environment
+pdf_service/.venv/
+pdf_service/__pycache__/
+pdf_service/.pytest_cache/
+pdf_service/.ruff_cache/
+pdf_service/**/*.pyc
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+.local/

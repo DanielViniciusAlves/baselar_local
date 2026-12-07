@@ -1,0 +1,14 @@
+.git/
+.local/
+.env*
+node_modules/
+.nuxt/
+.output/
+.venv/
+**/.venv/
+**/__pycache__/
+coverage/
+*.log
+.nuxt*/
+**/.pytest_cache/
+**/.ruff_cache/

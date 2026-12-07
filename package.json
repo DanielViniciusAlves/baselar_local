@@ -1,0 +1,58 @@
+{
+  "name": "baselar",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0 <25"
+  },
+  "scripts": {
+    "build": "nuxt build",
+    "check:supabase": "node scripts/check-supabase.mjs",
+    "dev": "nuxt dev",
+    "pdf:worker": "uv run --project pdf_service pdf-worker",
+    "postinstall": "nuxt prepare",
+    "prepare": "husky",
+    "lint": "eslint .",
+    "format": "prettier --write \"{app,server,shared,tests,scripts}/**/*.{ts,js,mjs,vue}\" \"*.{ts,js,mjs,json}\"",
+    "format:check": "prettier --check \"{app,server,shared,tests,scripts}/**/*.{ts,js,mjs,vue}\" \"*.{ts,js,mjs,json}\"",
+    "supabase:start": "supabase start",
+    "supabase:status": "supabase status",
+    "supabase:stop": "supabase stop",
+    "supabase:reset": "supabase db reset",
+    "supabase:verify": "pnpm supabase:reset && pnpm check:supabase",
+    "local:https:up": "node scripts/local-https.mjs up",
+    "local:https:check": "node scripts/local-https.mjs check",
+    "local:https:down": "node scripts/local-https.mjs down",
+    "test:db": "supabase test db",
+    "test:ingestion-concurrency": "node scripts/check-ingestion-concurrency.mjs",
+    "preview": "nuxt preview",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.147",
+    "@iconify-json/simple-icons": "^1.2.100",
+    "@nuxt/ui": "^4.12.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.0",
+    "nuxt": "^4.6.3",
+    "pdfjs-dist": "^5.7.284",
+    "postgres": "^4.1.0",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "dotenv": "^18.0.9",
+    "eslint": "^10.13.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-better-tailwindcss": "^4.10.0",
+    "husky": "^9.1.7",
+    "playwright": "^1.65.0",
+    "prettier": "^3.10.1",
+    "supabase": "3.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.0",
+    "vue-tsc": "^3.3.13"
+  },
+  "packageManager": "pnpm@12.15.0"
+}

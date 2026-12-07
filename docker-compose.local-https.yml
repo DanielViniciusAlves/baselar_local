@@ -1,0 +1,12 @@
+services:
+  baselar-local-https:
+    image: caddy:2.11.9-alpine
+    container_name: baselar-local-https
+    restart: unless-stopped
+    ports:
+      - "443:443"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./.data/local-https/caddy-data:/data
+      - ./local-https/Caddyfile:/etc/caddy/Caddyfile:ro
